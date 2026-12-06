@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>onnal 가족 초대장</title>
+<meta property="og:title" content="onnal 가족 초대장 🤍">
+<meta property="og:description" content="가족 다이어리에 초대받았어요. 눌러서 함께 기록해요.">
+<meta property="og:image" content="og.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#edede2">
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#edede2;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#20252c;-webkit-text-size-adjust:100%}
+main{max-width:440px;margin:0 auto;min-height:100vh;padding:calc(env(safe-area-inset-top) + 56px) 28px 40px;display:flex;flex-direction:column}
+.sym{width:44px;height:53px}
+h1{margin:26px 0 0;font-size:30px;line-height:40px;font-weight:700;color:#4c8c6c;letter-spacing:-.5px}
+.sub{margin:12px 0 0;font-size:15px;line-height:23px;color:#5e7a6b}
+.card{margin-top:28px;border-radius:22px;background:rgba(255,255,255,.72);padding:22px 20px;text-align:center}
+.card small{display:block;font-size:12px;color:#8a8f92}
+.code{margin-top:8px;font-size:21px;font-weight:700;letter-spacing:2px;color:#20252c;-webkit-user-select:all;user-select:all}
+.lock{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:8px 13px;border-radius:20px;background:#4c8c6c;color:#fff;font-size:12.5px;font-weight:500}
+.btns{margin-top:auto;padding-top:32px;display:flex;flex-direction:column;gap:12px}
+a.b,button.b{display:flex;align-items:center;justify-content:center;height:60px;border-radius:30px;border:0;font:600 18px/1 inherit;text-decoration:none;cursor:pointer}
+.p{background:#242a2d;color:#fff}.s{background:rgba(255,255,255,.85);color:#20252c}
+.t{background:none;color:#6f7477;font-size:14px!important;height:40px!important;text-decoration:underline!important;text-underline-offset:3px}
+.note{margin:18px 0 0;font-size:12.5px;line-height:19px;color:#7d8c84;text-align:center}
+.bad{display:none}.nocode .card,.nocode .btns .p,.nocode #cp{display:none}.nocode .bad{display:block}
+</style></head>
+<body><main id="m">
+<svg class="sym" viewBox="0 0 25 30" aria-hidden="true"><path fill="#4c8c6c" d="M13.6449 12.5711L16.323 5.79151L20.3186 0L25 2.5077L22.6803 9.20251L19.1958 16.8604H22.3938L23.2456 22.1747L22.8761 24.6118L18.5133 23.6443L18.9834 30H12.4779L13.4358 23.8541L4.6604 29.4989L0.110619 24.2846L0 21.0769L8.10288 18.6137L0.505531 13.8451L3.26438 8.65466L7.76438 6.17957L13.6438 12.57Z"/></svg>
+<h1>가족 다이어리에<br>초대받았어요</h1>
+<p class="sub">아래 버튼을 누르면 onnal 앱이 열리고<br>초대 코드가 자동으로 들어가요.</p>
+<p class="sub bad">초대 코드가 없는 링크예요.<br>초대한 가족에게 초대장을 다시 받아 주세요.</p>
+<div class="card"><small>초대 코드</small><div class="code" id="code">····-····-····-····</div>
+<span class="lock"><svg width="12" height="14" viewBox="0 0 12 14" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><rect x="1" y="6" width="10" height="7" rx="1.6"/><path d="M3.3 6V4.2a2.7 2.7 0 0 1 5.4 0V6"/></svg>가족 열쇠가 담긴 초대장이에요</span></div>
+<div class="btns">
+  <a class="b p" id="open" href="#">onnal 앱에서 열기</a>
+  <a class="b s" id="get" href="#">앱 설치하기</a>
+  <button class="b t" id="cp" type="button">초대 코드 복사하기</button>
+</div>
+<p class="note">앱이 없다면 설치한 뒤 이 링크를 한 번 더 눌러 주세요.<br>초대 코드는 서버로 보내지지 않아요.</p>
+</main>
+<script>
+/* ✏️ 앱 설치 주소: 지금은 TestFlight 공개 링크, 출시 후에는 앱스토어 주소로 바꿔 주세요 */
+var INSTALL_URL='https://testflight.apple.com/join/8HXw48kE';
+var raw=decodeURIComponent((location.hash||'').slice(1)).toUpperCase().replace(/[^A-Z0-9]/g,'');
+var ok=raw.length===16;
+if(!ok)document.getElementById('m').classList.add('nocode');
+var fmt=raw.match(/.{1,4}/g);fmt=fmt?fmt.join('-'):'';
+if(ok)document.getElementById('code').textContent=fmt;
+var app='onnal://join#'+fmt;
+document.getElementById('open').href=app;
+document.getElementById('get').href=INSTALL_URL;
+function copy(){try{navigator.clipboard.writeText(fmt)}catch(e){}}
+document.getElementById('open').addEventListener('click',copy);
+document.getElementById('get').addEventListener('click',copy);
+document.getElementById('cp').addEventListener('click',function(){copy();this.textContent='복사했어요 ✓'});
+</script>
+</body></html>

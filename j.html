@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
+<meta name="apple-itunes-app" content="app-id=6842754392">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>onnal 가족 초대장</title>
 <meta property="og:title" content="onnal 가족 초대장 🤍">
@@ -34,14 +35,15 @@ a.b,button.b{display:flex;align-items:center;justify-content:center;height:60px;
 <span class="lock"><svg width="12" height="14" viewBox="0 0 12 14" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><rect x="1" y="6" width="10" height="7" rx="1.6"/><path d="M3.3 6V4.2a2.7 2.7 0 0 1 5.4 0V6"/></svg>가족 열쇠가 담긴 초대장이에요</span></div>
 <div class="btns">
   <a class="b p" id="open" href="#">onnal 앱에서 열기</a>
+<div id="hint" style="display:none;margin:12px 4px 0;padding:14px 16px;border-radius:16px;background:#fff;font-size:14px;line-height:1.55;color:#3a3f3a"><b>앱이 열리지 않았나요?</b><br>카카오톡·인스타그램 안의 브라우저에서는 앱이 안 열릴 수 있어요.<br><a id="sf" href="#" style="color:#4f7a5c;font-weight:600;text-decoration:underline">Safari로 열기</a> 후 다시 눌러 주세요. 그래도 안 되면 앱에서 초대 코드를 직접 입력해 주세요 (코드는 복사됐어요).</div>
   <a class="b s" id="get" href="#">앱 설치하기</a>
   <button class="b t" id="cp" type="button">초대 코드 복사하기</button>
 </div>
 <p class="note">앱이 없다면 설치한 뒤 이 링크를 한 번 더 눌러 주세요.<br>초대 코드는 서버로 보내지지 않아요.</p>
 </main>
 <script>
-/* ✏️ 앱 설치 주소: 지금은 TestFlight 공개 링크, 출시 후에는 앱스토어 주소로 바꿔 주세요 */
-var INSTALL_URL='https://testflight.apple.com/join/8HXw48kE';
+/* 앱 설치 주소: 앱스토어 onnal 페이지 */
+var INSTALL_URL='https://apps.apple.com/app/id6842754392';
 var raw=decodeURIComponent((location.hash||'').slice(1)).toUpperCase().replace(/[^A-Z0-9]/g,'');
 var ok=raw.length===16;
 if(!ok)document.getElementById('m').classList.add('nocode');
@@ -51,7 +53,12 @@ var app='onnal://join#'+fmt;
 document.getElementById('open').href=app;
 document.getElementById('get').href=INSTALL_URL;
 function copy(){try{navigator.clipboard.writeText(fmt)}catch(e){}}
-document.getElementById('open').addEventListener('click',copy);
+var inKakao=/KAKAOTALK/i.test(navigator.userAgent),inApp=inKakao||/(FBAN|FBAV|Instagram|Line\/|NAVER|DaumApps|Threads|Barcelona)/i.test(navigator.userAgent);
+function safari(){location.href=inKakao?'kakaotalk://web/openExternal?url='+encodeURIComponent(location.href):location.href}
+document.getElementById('open').addEventListener('click',function(e){copy();e.preventDefault();var t0=Date.now();location.href=app;
+  setTimeout(function(){if(document.hidden||Date.now()-t0>2500)return;var h=document.getElementById('hint');if(h)h.style.display='block'},1600)});
+if(inApp){var h=document.getElementById('hint');if(h&&inKakao)h.querySelector('b').textContent='카카오톡 안에서는 앱이 안 열릴 수 있어요'}
+document.getElementById('sf').addEventListener('click',function(e){e.preventDefault();safari()});
 document.getElementById('get').addEventListener('click',copy);
 document.getElementById('cp').addEventListener('click',function(){copy();this.textContent='복사했어요 ✓'});
 </script>
